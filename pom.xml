@@ -88,16 +88,6 @@
                 <version>${download-plugin.version}</version>
                 <executions>
                     <execution>
-                        <id>git</id>
-                        <goals>
-                            <goal>wget</goal>
-                        </goals>
-                        <configuration>
-                            <url>https://github.com/git-for-windows/git/releases/download/v${git.version}.windows.${patch.version}/Git-${git.version}${subpatch.version}-64-bit.exe</url>
-                            <outputDirectory>${project.build.directory}/git</outputDirectory>
-                        </configuration>
-                    </execution>
-                    <execution>
                         <id>portable-git</id>
                         <goals>
                             <goal>wget</goal>
@@ -115,18 +105,6 @@
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-assembly-plugin</artifactId>
                 <executions>
-                    <execution>
-                        <id>git-assembly</id>
-                        <goals>
-                            <goal>single</goal>
-                        </goals>
-                        <phase>package</phase>
-                        <configuration>
-                            <descriptors>
-                                <descriptor>${project.basedir}/src/assembly/assembly-git.xml</descriptor>
-                            </descriptors>
-                        </configuration>
-                    </execution>
                     <execution>
                         <id>portable-assembly</id>
                         <goals>
